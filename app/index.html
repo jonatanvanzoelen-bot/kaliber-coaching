@@ -2,7 +2,7 @@
 <html lang="sv">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaliber</title>
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -24,12 +24,14 @@
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbyZ99F1IWziaurlwV5O8Ujvd_AlFhDYjC_FUeup6lTwR65yD8VWRHk-B8L9tjAHwPjNNw/exec';
   var q = new URLSearchParams(location.search);
+  var sida = q.get('sida');
   var k = q.get('k');
-  try { if (k) localStorage.setItem('kaliberKod', k); else k = localStorage.getItem('kaliberKod'); } catch (e) {}
+  // Ansökan och coachvyn ska inte få klientens sparade kod
+  if (!sida) { try { if (k) localStorage.setItem('kaliberKod', k); else k = localStorage.getItem('kaliberKod'); } catch (e) {} }
   var hem = (window.navigator.standalone === true) || window.matchMedia('(display-mode: standalone)').matches;
   var p = new URLSearchParams();
-  if (k) p.set('k', k);
-  if (q.get('sida')) p.set('sida', q.get('sida'));
+  if (sida) p.set('sida', sida); else if (k) p.set('k', k);
+  if (q.get('nyckel')) p.set('nyckel', q.get('nyckel'));
   if (hem) p.set('app', '1');
   var f = document.createElement('iframe');
   f.src = APP + '?' + p.toString();
