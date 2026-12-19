@@ -34,7 +34,8 @@ for (const [img, first] of pictures.flatMap(p => p.map((f, i) => [f, i === 0])))
 const dom = new JSDOM(read('index.html')), doc = dom.window.document;
 render(doc, site, results);
 doc.documentElement.dataset.version = hash(siteText + resultsText);
-fs.writeFileSync('index.html', dom.serialize().replace(/\s*$/, '\n'));
+// the parser moves the line break after </body> into the page, so it is trimmed to give the same file every time
+fs.writeFileSync('index.html', dom.serialize().replace(/\s*<\/body>\s*<\/html>\s*$/, '\n</body></html>\n'));
 
 const day = new Date().toISOString().slice(0, 10), old = fs.existsSync('sitemap.xml') ? read('sitemap.xml') : '';
 const version = doc.documentElement.dataset.version;

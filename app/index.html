@@ -18,10 +18,10 @@
 <style>
   html, body { margin: 0; height: 100%; background: #0B0B0C; overflow: hidden; color: #fff; font: 500 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
   iframe { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
-           width: 100%; height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 0; background: #0B0B0C; }
-  /* Visas direkt, tills appen har hunnit ladda */
-  #start { position: fixed; inset: 0; z-index: 2; background: #0B0B0C; padding: calc(16px + env(safe-area-inset-top)) 16px 0; transition: opacity .2s; }
-  #start.klar { opacity: 0; pointer-events: none; }
+           width: 100%; height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 0; background: transparent; z-index: 1; }
+  /* Ligger bakom ramen och syns direkt, tills appen har ritat sin egen bakgrund över den */
+  #start { position: fixed; inset: 0; background: #0B0B0C; padding: calc(16px + env(safe-area-inset-top)) 16px 0;}
+  #start.framme { z-index: 2; }
   #start .topp, #start .ytor { max-width: 560px; margin: 0 auto; }
   #start.bred .topp, #start.bred .ytor { max-width: 1160px; }
   #start .topp { display: flex; align-items: center; gap: 10px; padding-bottom: 22px; font-weight: 800; letter-spacing: .08em; }
@@ -72,10 +72,11 @@
   var hem = (window.navigator.standalone === true) || window.matchMedia('(display-mode: standalone)').matches;
   var mobil = window.matchMedia('(pointer: coarse)').matches;
 
-  // Platshållaren försvinner när appen säger till. Äldre sidor säger inget, då räcker det att ramen har laddat.
-  function klar() { start.classList.add('klar'); setTimeout(function () { start.hidden = true; }, 250); }
+  // Platshållaren tas bort när appen säger till. Sidor som inte säger till målar ändå över den.
+  var laddad = false;
+  function klar() { laddad = true; start.hidden = true; }
   window.addEventListener('message', function (e) { if (e.data === 'kaliber-klar') klar(); });
-  setTimeout(function () { document.getElementById('segt').hidden = false; }, 12000);
+  setTimeout(function () { if (!laddad) { document.getElementById('segt').hidden = false; start.classList.add('framme'); } }, 15000);
 
   function oppna(nyckel) {
     var p = new URLSearchParams();
@@ -86,7 +87,7 @@
     f.src = APP + '?' + p.toString();
     f.title = 'Kaliber';
     f.allow = 'clipboard-write';
-    f.onload = function () { setTimeout(klar, 2500); };
+    f.onload = function () { laddad = true; start.classList.remove('framme'); setTimeout(klar, 15000); };
     document.body.appendChild(f);
   }
 

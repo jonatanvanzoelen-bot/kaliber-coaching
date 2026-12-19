@@ -62,7 +62,7 @@ function booking() {
     const url = $('#calendlyFallback').href;
     const f = frame(url + (url.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&background_color=17171a&text_color=ffffff&primary_color=d11e3c', 'Boka ett videosamtal');
     box.append(f);
-  }, { rootMargin: '600px' }).observe(box);
+  }, { rootMargin: '1500px' }).observe(box);
   // when the time is booked the questions for the call appear
   addEventListener('message', e => {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
@@ -102,5 +102,7 @@ function reveal() {
 }
 
 nav(); lightbox(); booking();
+// smooth only for clicks on the page: a link straight to #boka should land there at once
+addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('smooth'), 300));
 $('#year').textContent = new Date().getFullYear();
 refresh().catch(err => console.error('Kunde inte läsa innehållet', err)).finally(reveal);
