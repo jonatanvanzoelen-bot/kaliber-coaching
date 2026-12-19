@@ -1,4 +1,4 @@
-// Builds the finished index.html from content/*.json, and the black and white copies of the result images.
+// Builds the finished index.html from content/*.json, and small copies of the result images.
 // Run: npm ci && npm run build. The GitHub Action does it after every change in the admin panel.
 import fs from 'node:fs';
 import { JSDOM } from 'jsdom';
@@ -10,25 +10,13 @@ const read = f => fs.readFileSync(f, 'utf8').replace(/\r/g, '');
 const siteText = read('content/site.json'), resultsText = read('content/results.json');
 const site = JSON.parse(siteText), results = JSON.parse(resultsText).items || [];
 
-// Greyscale, but the crimson logo at the top keeps its colour
-async function greyscale(file, out, width) {
-  const { data, info } = await sharp(file).rotate().resize({ width, withoutEnlargement: true }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  for (let p = 0; p < data.length; p += 3) {
-    const [r, g, b] = [data[p], data[p + 1], data[p + 2]], y = Math.floor(p / 3 / info.width) / info.height;
-    const max = Math.max(r, g, b), min = Math.min(r, g, b), hue = max === min ? 0 : max === r ? (((g - b) / (max - min)) % 6 + 6) % 6 * 60 : 0;
-    if (y < .27 && hue >= 335 && hue <= 358 && (max - min) / max > .6 && max > 60) continue;
-    data[p] = data[p + 1] = data[p + 2] = Math.round(.299 * r + .587 * g + .114 * b);
-  }
-  await sharp(data, { raw: info }).webp({ quality: 78 }).toFile(out);
-}
-const all = process.argv.includes('--images');
-const pictures = results.map(r => (r.images && r.images.length ? r.images : [r.image]).filter(Boolean).map(rel));
-for (const [img, first] of pictures.flatMap(p => p.map((f, i) => [f, i === 0]))) {
+// a small copy of the first picture of each client, for the cards
+for (const r of results) {
+  const img = rel((r.images && r.images.length ? r.images : [r.image]).filter(Boolean)[0]);
+  if (!img) continue;
   if (!fs.existsSync(img)) { console.warn('Bilden saknas:', img); continue; }
-  for (const [v, w] of [['sv', 1080], ...(first ? [['liten', 648]] : [])]) { // only the first picture is shown small
-    const out = variant(img, v);
-    if (all || !fs.existsSync(out)) { await greyscale(img, out, w); console.log('bild', out); }
-  }
+  const out = variant(img, 'liten');
+  if (!fs.existsSync(out)) { await sharp(img).rotate().resize({ width: 648, withoutEnlargement: true }).webp({ quality: 80 }).toFile(out); console.log('bild', out); }
 }
 
 const dom = new JSDOM(read('index.html')), doc = dom.window.document;

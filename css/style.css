@@ -110,7 +110,6 @@ p { margin: 0 0 18px; }
 .result div { padding: 16px 18px 18px; border-top: 3px solid var(--crimson); }
 .result h3 { font-size: 16px; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
 .result p { margin: 0; color: var(--muted); font-size: 14.5px; }
-.grey { filter: grayscale(1); }
 .more-results { margin-top: 44px; }
 .strip-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .strip-head h3 { margin: 0; }

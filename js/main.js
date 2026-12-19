@@ -8,10 +8,10 @@ async function refresh() {
   Kaliber.render(document, JSON.parse(site), JSON.parse(results).items || []);
 }
 
-// a new image has no black and white copy until the page is rebuilt: show the original, greyed by the browser
+// a new image has no small copy until the page is rebuilt: show the original
 document.addEventListener('error', e => {
   const i = e.target;
-  if (i.tagName === 'IMG' && i.dataset.org) { i.src = i.dataset.org; i.removeAttribute('data-org'); i.classList.add('grey'); }
+  if (i.tagName === 'IMG' && i.dataset.org) { i.src = i.dataset.org; i.removeAttribute('data-org'); }
 }, true);
 
 // one client's images, large, with arrows (and arrow keys) between the angles
@@ -20,8 +20,7 @@ function lightbox() {
   let imgs = [], name = '', i = 0, from = null, startX = null;
   const show = n => {
     i = (n + imgs.length) % imgs.length;
-    pic.dataset.org = imgs[i]; pic.classList.remove('grey');
-    pic.src = Kaliber.variant(imgs[i], 'sv');
+    pic.src = imgs[i];
     pic.alt = `${name}, före och efter, bild ${i + 1} av ${imgs.length}`;
     count.textContent = imgs.length > 1 ? `${i + 1} av ${imgs.length}` : '';
   };

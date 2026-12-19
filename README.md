@@ -22,4 +22,4 @@ När butiken finns (Shopify, Printful eller liknande): gå till *Texter och inst
 - `index.html`, `css/`, `js/` – själva sidan (behöver inte röras)
 - `app/` – ingången till klientappen och coachvyn
 - `integritet/` – integritetssidan
-- `tools/build.mjs` – bygger färdig HTML och svartvita bilder. Körs av GitHub (fliken Actions, *Bygg sidan*) varje gång du sparar. Om det steget skulle fela visas dina ändringar ändå, de hämtas direkt från `content/`.
+- `tools/build.mjs` – bygger färdig HTML och små kopior av resultatbilderna. Körs av GitHub (fliken Actions, *Bygg sidan*) varje gång du sparar. Om det steget skulle fela visas dina ändringar ändå, de hämtas direkt från `content/`.
