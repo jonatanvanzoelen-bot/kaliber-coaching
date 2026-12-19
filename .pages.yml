@@ -45,6 +45,7 @@ content:
         type: object
         fields:
           - { name: calendly, label: Calendly-länk, type: string }
+          - { name: tally, label: Tally-formulär (visas efter bokningen), type: string }
           - { name: instagram, label: Instagram-länk, type: string }
           - { name: instagram_handle, label: Instagram-namn, type: string }
           - { name: shop_enabled, label: Visa butikslänk i menyn, type: boolean }
@@ -59,6 +60,7 @@ content:
           - { name: title_accent, label: Rubrik (röd), type: string }
           - { name: text, label: Text, type: text }
           - { name: cta, label: Huvudknapp, type: string }
+          - { name: cta_note, label: Liten rad under knappen, type: string }
           - { name: cta_secondary, label: Andra knappen, type: string }
           - { name: image, label: Porträtt, type: image }
           - name: stats
@@ -100,6 +102,29 @@ content:
               - { name: name, label: Namn, type: string }
               - { name: text, label: Text, type: text }
           - { name: outro, label: Avslutning, type: text }
+      - name: offer
+        label: Upplägget (erbjudandet)
+        type: object
+        fields:
+          - { name: title, label: Rubrik (vit), type: string }
+          - { name: title_accent, label: Rubrik (röd), type: string }
+          - { name: intro, label: Inledning, type: text }
+          - name: items
+            label: Det här ingår
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Rubrik, type: string }
+              - { name: text, label: Text, type: text }
+          - { name: guarantee, label: Garanti, type: text }
+          - { name: caption, label: Text under appbilderna, type: string }
+          - name: images
+            label: Appbilder
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Bild, type: image }
+              - { name: alt, label: Beskrivning för skärmläsare, type: string }
       - name: results
         label: Resultat (rubrik)
         type: object
@@ -127,6 +152,10 @@ content:
           - { name: title, label: Rubrik (vit), type: string }
           - { name: title_accent, label: Rubrik (röd), type: string }
           - { name: text, label: Text, type: text }
+          - { name: form_title, label: Rubrik efter bokningen, type: string }
+          - { name: form_text, label: Text efter bokningen, type: text }
+          - { name: form_link, label: Länk för den som redan bokat, type: string }
+          - { name: later, label: Rad för den som inte är redo, type: text }
       - name: faq
         label: Vanliga frågor
         type: object
@@ -145,3 +174,5 @@ content:
         type: object
         fields:
           - { name: tagline, label: Slogan, type: string }
+          - { name: email, label: E-post (visas bara om du fyller i den), type: string }
+          - { name: company, label: 'Företagsrad, t.ex. org.nr och F-skatt (visas bara om du fyller i den)', type: string }

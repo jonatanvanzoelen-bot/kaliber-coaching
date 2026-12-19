@@ -1,0 +1,30 @@
+# Bygger färdig HTML när texter, resultat eller sidan ändras (t.ex. från Pages CMS) och publicerar den.
+name: Bygg sidan
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'assets/img/**', 'js/render.js', 'index.html', 'tools/**', 'package*.json', '.github/workflows/bygg.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: { group: bygg, cancel-in-progress: true }
+jobs:
+  bygg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Spara och publicera
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add index.html sitemap.xml assets/img
+          if git diff --cached --quiet; then echo "Inget nytt"; exit 0; fi
+          git -c user.name=Kaliber -c user.email=noreply@kalibercoaching.se commit -m "Bygg sidan"
+          git pull --rebase origin main
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

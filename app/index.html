@@ -5,39 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaliber</title>
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kaliber">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://script.google.com">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
-  html, body { margin: 0; height: 100%; background: #0B0B0C; overflow: hidden; }
+  html, body { margin: 0; height: 100%; background: #0B0B0C; overflow: hidden; color: #fff; font: 500 16px/1.5 system-ui, -apple-system, 'Segoe UI', sans-serif; }
   iframe { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top); bottom: env(safe-area-inset-bottom);
            width: 100%; height: calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom)); border: 0; background: #0B0B0C; }
+  /* Visas direkt, tills appen har hunnit ladda */
+  #start { position: fixed; inset: 0; z-index: 2; background: #0B0B0C; padding: calc(16px + env(safe-area-inset-top)) 16px 0; transition: opacity .2s; }
+  #start.klar { opacity: 0; pointer-events: none; }
+  #start .topp, #start .ytor { max-width: 560px; margin: 0 auto; }
+  #start.bred .topp, #start.bred .ytor { max-width: 1160px; }
+  #start .topp { display: flex; align-items: center; gap: 10px; padding-bottom: 22px; font-weight: 800; letter-spacing: .08em; }
+  #start img { width: 32px; height: 32px; }
+  #start i { display: block; background: #161618; border-radius: 16px; margin-bottom: 12px; animation: puls 1.6s ease-in-out infinite; }
+  #start p { color: #a9a9b2; text-align: center; margin: 22px 0; }
+  #start p a { color: #fff; }
+  @keyframes puls { 50% { opacity: .5; } }
+  @media (prefers-reduced-motion: reduce) { #start i { animation: none; } }
+  #nyckelruta { position: fixed; inset: 0; z-index: 3; display: grid; place-items: center; background: #0B0B0C; padding: 20px; }
+  #nyckelruta form { width: min(420px, 100%); }
+  #nyckelruta h1 { font-size: 22px; margin: 0 0 6px; } #nyckelruta p { color: #a9a9b2; margin: 0 0 18px; }
+  #nyckelruta input { box-sizing: border-box; width: 100%; padding: 14px; font-size: 16px; color: #fff; background: #161618; border: 1px solid #3a3a40; border-radius: 12px; }
+  #nyckelruta button { width: 100%; margin-top: 12px; padding: 15px; font: 700 16px system-ui, sans-serif; color: #fff; background: #D11E3C; border: 0; border-radius: 12px; cursor: pointer; }
+  #nyckelruta [role=alert] { color: #f2546e; margin: 12px 0 0; min-height: 1.5em; }
+  [hidden] { display: none !important; }
 </style>
 </head>
 <body>
 <!-- Kaliber-appen. Själva appen körs i Google Apps Script; den här sidan ger den namn och ikon på hemskärmen. -->
+<div id="start" aria-live="polite">
+  <div class="topp"><img src="../assets/brand/emblem-96.png" alt="" width="32" height="32">KALIBER</div>
+  <div class="ytor">
+    <i style="height:34px;width:55%"></i><i style="height:120px"></i><i style="height:170px"></i><i style="height:120px"></i>
+    <p id="segt" hidden>Det tar lite längre än vanligt. <a href="">Försök igen</a></p>
+  </div>
+</div>
+<div id="nyckelruta" hidden>
+  <form>
+    <h1>Öppna coachvyn</h1>
+    <p>Klistra in din coachlänk. Den sparas sedan på den här enheten.</p>
+    <input id="lank" type="password" autocomplete="off" aria-label="Coachlänk eller nyckel">
+    <button>Öppna</button>
+    <p role="alert"></p>
+  </form>
+</div>
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbyZ99F1IWziaurlwV5O8Ujvd_AlFhDYjC_FUeup6lTwR65yD8VWRHk-B8L9tjAHwPjNNw/exec';
   var q = new URLSearchParams(location.search);
   var sida = q.get('sida');
   var k = q.get('k');
+  var start = document.getElementById('start');
+  function las(namn) { try { return localStorage.getItem(namn); } catch (e) { return null; } }
+  function spara(namn, v) { try { localStorage.setItem(namn, v); return localStorage.getItem(namn) === v; } catch (e) { return false; } }
+
   // Ansökan och coachvyn ska inte få klientens sparade kod
-  if (!sida) { try { if (k) localStorage.setItem('kaliberKod', k); else k = localStorage.getItem('kaliberKod'); } catch (e) {} }
+  if (!sida) { if (k) spara('kaliberKod', k); else k = las('kaliberKod'); }
   var hem = (window.navigator.standalone === true) || window.matchMedia('(display-mode: standalone)').matches;
-  var p = new URLSearchParams();
-  if (sida) p.set('sida', sida); else if (k) p.set('k', k);
-  if (q.get('nyckel')) p.set('nyckel', q.get('nyckel'));
-  if (hem) p.set('app', '1');
-  var f = document.createElement('iframe');
-  f.src = APP + '?' + p.toString();
-  f.title = 'Kaliber';
-  f.allow = 'clipboard-write';
-  document.body.appendChild(f);
+  var mobil = window.matchMedia('(pointer: coarse)').matches;
+
+  // Platshållaren försvinner när appen säger till. Äldre sidor säger inget, då räcker det att ramen har laddat.
+  function klar() { start.classList.add('klar'); setTimeout(function () { start.hidden = true; }, 250); }
+  window.addEventListener('message', function (e) { if (e.data === 'kaliber-klar') klar(); });
+  setTimeout(function () { document.getElementById('segt').hidden = false; }, 12000);
+
+  function oppna(nyckel) {
+    var p = new URLSearchParams();
+    if (sida) p.set('sida', sida); else if (k) p.set('k', k);
+    if (nyckel) p.set('nyckel', nyckel);
+    if (hem) p.set('app', '1');
+    var f = document.createElement('iframe');
+    f.src = APP + '?' + p.toString();
+    f.title = 'Kaliber';
+    f.allow = 'clipboard-write';
+    f.onload = function () { setTimeout(klar, 2500); };
+    document.body.appendChild(f);
+  }
+
+  if (sida === 'coach') {
+    if (!mobil) start.classList.add('bred');
+    var nyckel = q.get('nyckel');
+    if (nyckel) {
+      // Nyckeln sparas på enheten och tas bort ur adressfältet. På telefonen får den ligga kvar,
+      // annars följer den inte med när sidan läggs till på hemskärmen.
+      if (spara('kaliberCoach', nyckel) && !mobil) history.replaceState(null, '', location.pathname + '?sida=coach');
+    } else nyckel = las('kaliberCoach');
+    if (nyckel) oppna(nyckel);
+    else {
+      start.hidden = true;
+      var ruta = document.getElementById('nyckelruta');
+      ruta.hidden = false;
+      ruta.querySelector('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = document.getElementById('lank').value.trim(), m = v.match(/[?&]nyckel=([\w-]+)/);
+        var ny = m ? m[1] : /^[\w-]{16,}$/.test(v) ? v : '';
+        if (!ny) { ruta.querySelector('[role=alert]').textContent = 'Det där ser inte ut som coachlänken. Du hittar den i arket.'; return; }
+        spara('kaliberCoach', ny);
+        ruta.hidden = true; start.hidden = false; oppna(ny);
+      });
+    }
+  } else oppna(q.get('nyckel'));
 </script>
 </body>
 </html>

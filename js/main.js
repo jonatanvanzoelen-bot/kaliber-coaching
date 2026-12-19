@@ -1,150 +1,106 @@
-// Kaliber Coaching: all text and results come from content/site.json and content/results.json,
-// which the admin panel edits. This file only puts them on the page.
+// The page arrives finished (tools/build.mjs). Here: menu, booking, image viewer, and a refresh if the texts are newer than the page.
 const $ = (s, el = document) => el.querySelector(s);
-const el = (tag, props = {}, kids = []) => {
-  const n = Object.assign(document.createElement(tag), props);
-  kids.forEach(k => n.append(k));
-  return n;
-};
-const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
-// the admin panel writes image paths as /assets/img/...; relative keeps them working on github.io/<repo>/ too
-const rel = p => (p || '').replace(/^\/+/, '');
-const RESULTS_STEP = 9;
 
-async function load(file) {
-  const r = await fetch(file, { cache: 'no-cache' });
-  if (!r.ok) throw new Error(file + ' ' + r.status);
-  return r.json();
+async function refresh() {
+  const read = async f => { const r = await fetch(f, { cache: 'no-cache' }); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); };
+  const [site, results] = await Promise.all([read('content/site.json'), read('content/results.json')]);
+  if (Kaliber.hash(site + results) === document.documentElement.dataset.version) return;
+  Kaliber.render(document, JSON.parse(site), JSON.parse(results).items || []);
 }
 
-function photo(holder, src, alt) {
-  if (!src) return;
-  holder.classList.add('has-img');
-  holder.append(el('img', { src, alt, loading: 'lazy' }));
-}
-
-function renderSite(c) {
-  document.querySelectorAll('[data-k]').forEach(n => { n.textContent = get(c, n.dataset.k) ?? ''; });
-
-  if (c.hero.image) {     // the portrait already sits in its own reticle, so it replaces the drawn one
-    const r = $('.reticle');
-    r.classList.add('has-photo');
-    r.removeAttribute('aria-hidden');
-    r.replaceChildren(el('img', { src: rel(c.hero.image), alt: 'Jonatan van Zoelen, Kaliber Coaching', width: 1080, height: 1080 }));
-  }
-  if (c.about.image) photo($('#aboutPhoto'), rel(c.about.image), 'Jonatan van Zoelen');
-  else $('.about-grid').classList.add('no-photo');
-  c.hero.stats.forEach(s => $('#stats').append(el('div', { className: 'stat' }, [el('b', { textContent: s.value }), el('span', { textContent: s.label })])));
-  c.problem.items.forEach(t => $('#problemItems').append(el('li', { textContent: t })));
-  c.about.paragraphs.forEach(t => $('#aboutText').append(el('p', { textContent: t })));
-  const step = s => el('li', {}, [el('h3', { textContent: s.name }), el('p', { textContent: s.text })]);
-  c.method.steps.forEach(s => $('#methodSteps').append(step(s)));
-  c.process.steps.forEach(s => $('#processSteps').append(step(s)));
-  c.faq.items.forEach(f => $('#faqItems').append(el('details', {}, [el('summary', { textContent: f.q }), el('p', { textContent: f.a })])));
-
-  const s = c.settings;
-  const ig = $('#igLink');
-  ig.href = s.instagram;
-  ig.textContent = 'Instagram ' + s.instagram_handle;
-  if (s.shop_enabled && s.shop_url) {
-    const shop = $('#shopLink');
-    shop.hidden = false;
-    shop.href = s.shop_url;
-    shop.textContent = s.shop_label || 'Merch';
-    shop.target = '_blank';
-    shop.rel = 'noopener';
-  }
-  calendly(s.calendly);
-}
-
-function renderResults(items) {
-  const grid = $('#resultsGrid'), more = $('#moreResults');
-  let shown = 0;
-  const add = () => {
-    items.slice(shown, shown + RESULTS_STEP).forEach(r => {
-      const imgs = (r.images && r.images.length ? r.images : (r.image ? [r.image] : [])).filter(Boolean).map(rel);
-      const btn = el('button', { type: 'button', ariaLabel: 'Visa större bild: ' + (r.name || 'klientresultat') });
-      if (imgs.length) {
-        // a smaller copy is used in the grid when there is one (name-liten.webp), otherwise the image itself
-        const cover = el('img', { alt: 'Före och efter: ' + (r.name || 'klient'), loading: 'lazy' });
-        cover.onerror = () => { cover.onerror = null; cover.src = imgs[0]; };
-        cover.src = imgs[0].replace(/\.webp$/, '-liten.webp');
-        btn.append(cover);
-        if (imgs.length > 1) btn.append(el('span', { className: 'count', textContent: imgs.length + ' bilder' }));
-        btn.addEventListener('click', () => lightbox(imgs));
-      }
-      const text = el('div', {}, [el('h3', { textContent: r.name || '' }), el('p', { textContent: r.text || '' })]);
-      grid.append(el('article', { className: 'result reveal' }, r.name || r.text ? [btn, text] : [btn]));
-    });
-    shown = Math.min(shown + RESULTS_STEP, items.length);
-    more.hidden = shown >= items.length;
-    reveal();
-  };
-  more.addEventListener('click', add);
-  add();
-}
+// a new image has no black and white copy until the page is rebuilt: show the original, greyed by the browser
+document.addEventListener('error', e => {
+  const i = e.target;
+  if (i.tagName === 'IMG' && i.dataset.org) { i.src = i.dataset.org; i.removeAttribute('data-org'); i.classList.add('grey'); }
+}, true);
 
 // one client's images, large, with arrows (and arrow keys) between the angles
-function lightbox(imgs) {
-  const box = $('#lightbox'), pic = $('img', box), count = $('.lb-count', box);
-  let i = 0;
+function lightbox() {
+  const box = $('#lightbox'), pic = $('img', box), count = $('.lb-count', box), page = [...document.body.children].filter(n => n !== box && n.tagName !== 'SCRIPT');
+  let imgs = [], name = '', i = 0, from = null, startX = null;
   const show = n => {
     i = (n + imgs.length) % imgs.length;
-    pic.src = imgs[i];
-    count.textContent = imgs.length > 1 ? `${i + 1} / ${imgs.length}` : '';
+    pic.dataset.org = imgs[i]; pic.classList.remove('grey');
+    pic.src = Kaliber.variant(imgs[i], 'sv');
+    pic.alt = `${name}, före och efter, bild ${i + 1} av ${imgs.length}`;
+    count.textContent = imgs.length > 1 ? `${i + 1} av ${imgs.length}` : '';
   };
-  const keys = e => {
-    if (e.key === 'Escape') close();
-    if (e.key === 'ArrowRight') show(i + 1);
-    if (e.key === 'ArrowLeft') show(i - 1);
-  };
-  const close = () => { box.hidden = true; document.removeEventListener('keydown', keys); };
-  box.querySelectorAll('.lb-nav').forEach(b => { b.hidden = imgs.length < 2; });
+  const close = () => { box.hidden = true; page.forEach(n => { n.inert = false; }); document.body.style.overflow = ''; if (from) from.focus(); };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-images]'); if (!b) return;
+    imgs = JSON.parse(b.dataset.images); name = b.dataset.name; from = b;
+    box.querySelectorAll('.lb-nav').forEach(x => { x.hidden = imgs.length < 2; });
+    box.setAttribute('aria-label', 'Bilder: ' + name);
+    show(0); box.hidden = false; document.body.style.overflow = 'hidden';
+    page.forEach(n => { n.inert = true; });
+    $('.lb-close', box).focus();
+  });
   $('.lb-prev', box).onclick = e => { e.stopPropagation(); show(i - 1); };
   $('.lb-next', box).onclick = e => { e.stopPropagation(); show(i + 1); };
   pic.onclick = e => { e.stopPropagation(); show(i + 1); };
   box.onclick = close;
-  document.addEventListener('keydown', keys);
-  show(0);
-  box.hidden = false;
+  box.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - startX; if (imgs.length > 1 && Math.abs(d) > 50) show(i + (d < 0 ? 1 : -1)); });
+  document.addEventListener('keydown', e => {
+    if (box.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowRight' && imgs.length > 1) show(i + 1);
+    if (e.key === 'ArrowLeft' && imgs.length > 1) show(i - 1);
+    if (e.key === 'Tab') { // the focus stays inside the viewer
+      const f = [...box.querySelectorAll('button:not([hidden])')], n = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(n + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  });
 }
 
 // The booking calendar is Calendly's own page in a frame. It loads only when the section is near the screen.
-function calendly(url) {
-  const box = $('#calendly'), link = $('#calendlyFallback');
-  link.href = url;
-  const theme = 'hide_gdpr_banner=1&background_color=17171a&text_color=ffffff&primary_color=d11e3c';
-  const src = url + (url.includes('?') ? '&' : '?') + theme;
+function booking() {
+  const box = $('#calendly'), frame = (src, title) => Object.assign(document.createElement('iframe'), { src, title });
   new IntersectionObserver((entries, io) => {
     if (!entries[0].isIntersecting) return;
     io.disconnect();
-    box.replaceChildren(el('iframe', { src, title: 'Boka ett videosamtal', loading: 'lazy' }));
+    const url = $('#calendlyFallback').href;
+    const f = frame(url + (url.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&background_color=17171a&text_color=ffffff&primary_color=d11e3c', 'Boka ett videosamtal');
+    box.append(f);
   }, { rootMargin: '600px' }).observe(box);
-}
-
-function reveal() {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.reveal:not(.in)').forEach(n => io.observe(n));
+  // when the time is booked the questions for the call appear
+  addEventListener('message', e => {
+    if (e.origin !== 'https://calendly.com' || !e.data) return;
+    if (e.data.event === 'calendly.page_height') { // the calendar tells how tall it is, so that it never scrolls inside the page
+      const h = parseInt(e.data.payload && e.data.payload.height, 10), f = $('iframe', box);
+      if (h && f) f.style.height = Math.min(Math.max(h, 700), 1600) + 'px';
+    }
+    if (e.data.event !== 'calendly.event_scheduled') return;
+    const form = $('#afterBooking'), url = $('#tallyLink').getAttribute('href');
+    if (!form.hidden || !/^https:\/\/tally\.so\//.test(url)) return;
+    $('#tallyFrame').replaceChildren(frame(url.replace('/r/', '/embed/') + '?hideTitle=1&transparentBackground=1', 'Frågor inför samtalet'));
+    form.hidden = false; $('#tallyLink').hidden = true;
+  });
 }
 
 function nav() {
   const bar = $('#nav'), burger = $('#burger'), links = $('#navLinks');
-  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 20), { passive: true });
-  const toggle = open => { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  const onScroll = () => bar.classList.toggle('scrolled', scrollY > 20);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const toggle = open => { links.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); burger.setAttribute('aria-label', open ? 'Stäng menyn' : 'Öppna menyn'); };
   burger.addEventListener('click', () => toggle(!links.classList.contains('open')));
   links.addEventListener('click', e => e.target.closest('a') && toggle(false));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && links.classList.contains('open')) { toggle(false); burger.focus(); } });
+  // the fixed button on phones: after the hero, but not on top of the booking itself
+  const stick = $('#stickyCta'), seen = { hero: true, boka: false };
+  const io = new IntersectionObserver(es => { es.forEach(e => { seen[e.target.dataset.zone] = e.isIntersecting; }); stick.classList.toggle('show', !seen.hero && !seen.boka); });
+  [['.hero .cta-row', 'hero'], ['#boka', 'boka']].forEach(([s, z]) => { const n = $(s); n.dataset.zone = z; io.observe(n); });
+  document.querySelectorAll('[data-strip]').forEach(b => b.addEventListener('click', () => { const r = $('#resultsStrip'); r.scrollBy({ left: Number(b.dataset.strip) * r.clientWidth * .8, behavior: 'smooth' }); }));
 }
 
-(async () => {
-  nav();
-  $('#year').textContent = new Date().getFullYear();
-  try {
-    const [site, results] = await Promise.all([load('content/site.json'), load('content/results.json')]);
-    renderSite(site);
-    renderResults(results.items || []);
-  } catch (err) {
-    console.error('Kunde inte läsa innehållet', err);
-  }
-  document.querySelectorAll('.section h2, .intro, .steps li, .process li, .checks li, .punch, .about-photo, .prose, .faq details').forEach(n => n.classList.add('reveal'));
-  reveal();
-})();
+function reveal() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.section h2, .intro, .steps li, .offer-list li, .process li, .checks li, .punch, .about-photo, .prose, .faq details, .results .result, .shots').forEach(n => {
+    if (n.getBoundingClientRect().top < innerHeight) return; // already on screen: no flicker
+    n.classList.add('reveal'); io.observe(n);
+  });
+}
+
+nav(); lightbox(); booking();
+$('#year').textContent = new Date().getFullYear();
+refresh().catch(err => console.error('Kunde inte läsa innehållet', err)).finally(reveal);

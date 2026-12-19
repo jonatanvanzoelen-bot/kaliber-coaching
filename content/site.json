@@ -4,30 +4,33 @@
     "instagram": "https://www.instagram.com/jonatanvanzoelen/",
     "instagram_handle": "@jonatanvanzoelen",
     "shop_enabled": false,
-    "shop_label": "Merch"
+    "shop_label": "Merch",
+    "shop_url": "",
+    "tally": "https://tally.so/r/e5BvVq"
   },
   "hero": {
-    "kicker": "Online fysikcoachning",
+    "kicker": "Onlinecoachning för män",
     "title": "Höj din",
     "title_accent": "kaliber.",
-    "text": "För dig som vet att du kan mer. Fysiken är det alla ser. Den du blir på vägen är det som stannar kvar.",
+    "text": "För dig som har tränat i flera år men står still. 12 veckor med program, kost och videouppföljning varje vecka.",
     "cta": "Boka ett kostnadsfritt samtal",
     "cta_secondary": "Se resultaten",
-    "image": "/assets/img/kaliber-1.png",
+    "image": "/assets/img/hero-sv.webp",
     "stats": [
       {
         "value": "50+",
         "label": "klienter coachade"
       },
       {
-        "value": "1:1",
-        "label": "individanpassat upplägg"
+        "value": "12",
+        "label": "veckors upplägg"
       },
       {
-        "value": "4",
-        "label": "steg till nästa nivå"
+        "value": "Video",
+        "label": "svar varje vecka"
       }
-    ]
+    ],
+    "cta_note": "30 min · kostnadsfritt · ingen säljpress"
   },
   "problem": {
     "title": "Du gör allt rätt.",
@@ -49,7 +52,8 @@
       "Men jag hade ingen kunskap. Tre år senare vägde jag 110 kilo och var rejält överviktig. Raka motsatsen, och ändå samma osäkerhet.",
       "Sedan dess har jag lagt åren på att lära mig hur fysikutveckling faktiskt fungerar, genom utbildningar, studier och arbetet med över 50 klienter. Jag gillar att nörda ner mig i forskningen, men ingenting av det spelar någon roll om det inte går att använda i din vardag.",
       "Kaliber Coaching finns för att du ska slippa göra samma misstag som jag gjorde."
-    ]
+    ],
+    "image": "/assets/img/jonatan-gym.webp"
   },
   "method": {
     "title": "Fyra steg.",
@@ -74,6 +78,53 @@
       }
     ],
     "outro": "Ovanpå det lägger vi en kosthållning som matchar målet, i tydliga faser: bygga när du ska bygga, skala av när du ska skala av."
+  },
+  "offer": {
+    "title": "Kaliber",
+    "title_accent": "12 veckor.",
+    "intro": "Vi hittar vad som håller dig kvar och bygger träningen och kosten runt det. Allt samlas i en app på din telefon.",
+    "items": [
+      {
+        "name": "Program i block om 4 veckor",
+        "text": "Byggt efter din nivå, din vecka och utrustningen på ditt gym."
+      },
+      {
+        "name": "Kost och makron",
+        "text": "Anpassat efter målet, i tydliga faser."
+      },
+      {
+        "name": "Check-in och videosvar varje vecka",
+        "text": "Jag går igenom din vecka och svarar dig personligt på video."
+      },
+      {
+        "name": "Teknikgranskning på video",
+        "text": "Filma ett set och skicka det i appen, så får du svar på utförandet."
+      },
+      {
+        "name": "Chatt på vardagar",
+        "text": "Du behöver inte vänta till nästa check-in med en fråga."
+      },
+      {
+        "name": "Genomgång vid vecka 12",
+        "text": "Vi ser vad som har hänt och planerar nästa period."
+      }
+    ],
+    "guarantee": "Processgaranti: gör du din del men inte går framåt i dina nyckellyft, fortsätter jag att coacha dig en period utan extra kostnad. Villkoren går vi igenom på samtalet.",
+    "caption": "Så ser appen ut. Bilderna visar en exempelklient.",
+    "images": [
+      {
+        "image": "/assets/img/app-idag.webp",
+        "alt": "Appens startsida med veckans pass, check-in och veckans fokus"
+      },
+      {
+        "image": "/assets/img/app-trana.webp",
+        "alt": "Ett träningspass i appen med vikter, reps och ett nytt personbästa"
+      },
+      {
+        "image": "/assets/img/app-progress.webp",
+        "alt": "Viktkurva och styrkeutveckling i appen"
+      }
+    ]
   },
   "results": {
     "title": "Resultat som",
@@ -101,7 +152,11 @@
   "booking": {
     "title": "Boka ditt",
     "title_accent": "samtal.",
-    "text": "Välj en tid som passar. Samtalet sker på video, kostar ingenting och förpliktigar inte till något."
+    "text": "Välj en tid som passar. Samtalet tar 30 minuter på video, kostar ingenting och förpliktigar inte till något.",
+    "form_title": "Tiden är bokad. En sak till.",
+    "form_text": "Svara på några korta frågor, så kan jag läsa på om din träning innan vi hörs.",
+    "form_link": "Redan bokat? Svara på frågorna inför samtalet",
+    "later": "Inte redo än? Skriv FASTNAT till mig på Instagram så får du guiden gratis."
   },
   "faq": {
     "title": "Vanliga",
@@ -120,6 +175,22 @@
         "a": "I perioder, ja. Det är det enda sättet att veta vad du faktiskt äter. Målet är att du lär dig så mycket att du klarar dig utan vågen längre fram."
       },
       {
+        "q": "Vad ingår i coachningen?",
+        "a": "Träningsprogram i block om 4 veckor, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid vecka 12. Allt ligger i en app på din telefon."
+      },
+      {
+        "q": "Hur mycket tid tar det?",
+        "a": "Antalet pass bestämmer vi efter hur din vecka ser ut. Utöver träningen loggar du mat, vikt och steg i appen och gör en check-in i veckan. Det gör du i mobilen, några minuter i taget."
+      },
+      {
+        "q": "Fungerar vilket gym som helst?",
+        "a": "Ja. Programmet byggs efter utrustningen där du tränar."
+      },
+      {
+        "q": "Vad händer om jag inte får resultat?",
+        "a": "Först letar vi upp orsaken i din logg och justerar. Dessutom finns en processgaranti: gör du din del men inte går framåt i dina nyckellyft, fortsätter jag att coacha dig en period utan extra kostnad. Villkoren går vi igenom på samtalet."
+      },
+      {
         "q": "Hur sker coachningen?",
         "a": "Helt online. Du tränar på ditt eget gym och vi har löpande kontakt och uppföljning."
       },
@@ -130,6 +201,8 @@
     ]
   },
   "footer": {
-    "tagline": "Höj din kaliber."
+    "tagline": "Höj din kaliber.",
+    "email": "",
+    "company": ""
   }
 }
