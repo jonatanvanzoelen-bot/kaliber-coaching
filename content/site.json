@@ -85,7 +85,7 @@
     "intro": "Vi hittar vad som håller dig kvar och bygger träningen och kosten runt det. Allt samlas i en app på din telefon.",
     "items": [
       {
-        "name": "Program i block om 4 veckor",
+        "name": "Program efter din fas",
         "text": "Byggt efter din nivå, din vecka och utrustningen på ditt gym."
       },
       {
@@ -176,7 +176,7 @@
       },
       {
         "q": "Vad ingår i coachningen?",
-        "a": "Träningsprogram i block om 4 veckor, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid vecka 12. Allt ligger i en app på din telefon."
+        "a": "Träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid vecka 12. Allt ligger i en app på din telefon."
       },
       {
         "q": "Hur mycket tid tar det?",
