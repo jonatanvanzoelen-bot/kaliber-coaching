@@ -5,8 +5,7 @@
     "instagram_handle": "@jonatankaliber",
     "shop_enabled": false,
     "shop_label": "Merch",
-    "shop_url": "",
-    "tally": "https://tally.so/r/e5BvVq"
+    "shop_url": ""
   },
   "hero": {
     "kicker": "Onlinecoachning för män",
@@ -156,10 +155,14 @@
   "booking": {
     "title": "Boka ditt",
     "title_accent": "samtal.",
-    "text": "Välj en tid som passar. Samtalet tar 30 minuter på video, kostar ingenting och förpliktigar inte till något.",
-    "form_title": "Tiden är bokad. En sak till.",
-    "form_text": "Svara på några korta frågor, så kan jag läsa på om din träning innan vi hörs.",
-    "form_link": "Redan bokat? Svara på frågorna inför samtalet",
+    "text": "Svara på några korta frågor och välj sedan en tid. Samtalet tar 30 minuter på video, kostar ingenting och förpliktigar inte till något.",
+    "q_still": "Vad står still just nu, och hur länge har det gjort det?",
+    "q_tested": "Vad har du testat hittills?",
+    "q_goal": "Vad är ditt stora mål, och när vill du vara där?",
+    "q_ready": "Är du redo att investera i coachning om det passar?",
+    "time_title": "Tack! Välj en tid som passar.",
+    "done_title": "Tiden är bokad.",
+    "done_text": "Jag läser dina svar innan vi hörs, så att samtalet kan handla om dig från första minuten. Bekräftelsen kommer på mejl.",
     "later": "Inte redo än? Skriv FASTNAT till mig på Instagram så får du guiden gratis."
   },
   "faq": {

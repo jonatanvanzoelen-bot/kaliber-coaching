@@ -45,7 +45,6 @@ content:
         type: object
         fields:
           - { name: calendly, label: Calendly-länk, type: string }
-          - { name: tally, label: Tally-formulär (visas efter bokningen), type: string }
           - { name: instagram, label: Instagram-länk, type: string }
           - { name: instagram_handle, label: Instagram-namn, type: string }
           - { name: shop_enabled, label: Visa butikslänk i menyn, type: boolean }
@@ -152,9 +151,13 @@ content:
           - { name: title, label: Rubrik (vit), type: string }
           - { name: title_accent, label: Rubrik (röd), type: string }
           - { name: text, label: Text, type: text }
-          - { name: form_title, label: Rubrik efter bokningen, type: string }
-          - { name: form_text, label: Text efter bokningen, type: text }
-          - { name: form_link, label: Länk för den som redan bokat, type: string }
+          - { name: q_still, label: Fråga om vad som står still, type: string }
+          - { name: q_tested, label: Fråga om vad som är testat, type: string }
+          - { name: q_goal, label: Fråga om det stora målet, type: string }
+          - { name: q_ready, label: Fråga om att investera, type: string }
+          - { name: time_title, label: Rubrik över kalendern, type: string }
+          - { name: done_title, label: Rubrik efter bokningen, type: string }
+          - { name: done_text, label: Text efter bokningen, type: text }
           - { name: later, label: Rad för den som inte är redo, type: text }
       - name: faq
         label: Vanliga frågor

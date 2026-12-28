@@ -51,7 +51,6 @@
     set('#igLink', s.instagram, 'Instagram ' + s.instagram_handle);
     set('#laterLink', s.instagram, c.booking.later); $('#laterLink').hidden = !c.booking.later;
     set('#calendlyFallback', s.calendly); set('#calendlyBtn', s.calendly);
-    set('#tallyLink', s.tally, c.booking.form_link); $('#tallyLink').hidden = !s.tally;
     const shop = !!(s.shop_enabled && s.shop_url);
     set('#shopLink', shop ? s.shop_url : '#', shop ? s.shop_label || 'Merch' : ''); $('#shopLink').hidden = !shop;
     const mail = c.footer.email;

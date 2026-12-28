@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="sv" data-version="19kpfk5"><head>
+<!DOCTYPE html><html lang="sv" data-version="7jxfha"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Onlinecoachning för män | Kaliber Coaching</title>
@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Anton.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="assets/fonts/Montserrat-800-normal.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=38">
 <script type="application/ld+json" id="ld">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://kalibercoaching.se/#kaliber","name":"Kaliber Coaching","url":"https://kalibercoaching.se/","image":"https://kalibercoaching.se/assets/brand/og.jpg","logo":"https://kalibercoaching.se/app/icon-512.png","description":"Onlinecoachning för män som har tränat i flera år men står still. Ett stort mål, delmål på vägen och uppföljning varje vecka. Boka ett kostnadsfritt samtal.","areaServed":"SE","availableLanguage":"sv","founder":{"@id":"https://kalibercoaching.se/#jonatan"},"sameAs":["https://www.instagram.com/jonatankaliber/"]},{"@type":"Person","@id":"https://kalibercoaching.se/#jonatan","name":"Jonatan van Zoelen","jobTitle":"Onlinecoach","worksFor":{"@id":"https://kalibercoaching.se/#kaliber"}},{"@type":"Service","name":"Kaliber Coaching online","serviceType":"Onlinecoachning i träning och kost","provider":{"@id":"https://kalibercoaching.se/#kaliber"},"areaServed":"SE","description":"Vi hittar vad som håller dig kvar och lägger en långsiktig tidsplan mot ett stort mål. Träningen och kosten byggs efter den. Allt samlas i en app på din telefon."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Måste jag vara avancerad för att få hjälp?","acceptedAnswer":{"@type":"Answer","text":"Nej, men coachningen passar bäst för dig som redan tränar regelbundet och vill ta nästa steg. Är du helt ny på gymmet är det oftast bättre att komma igång på egen hand först."}},{"@type":"Question","name":"Jag har mycket just nu. Ska jag vänta tills det lugnar ner sig?","acceptedAnswer":{"@type":"Answer","text":"Det lugnar sällan ner sig. Upplägget byggs efter ditt liv som det ser ut idag, inte som du önskar att det såg ut."}},{"@type":"Question","name":"Måste jag väga all mat?","acceptedAnswer":{"@type":"Answer","text":"I perioder, ja. Det är det enda sättet att veta vad du faktiskt äter. Målet är att du lär dig så mycket att du klarar dig utan vågen längre fram."}},{"@type":"Question","name":"Vad ingår i coachningen?","acceptedAnswer":{"@type":"Answer","text":"En långsiktig tidsplan med delmål, träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid varje delmål. Allt ligger i en app på din telefon."}},{"@type":"Question","name":"Hur mycket tid tar det?","acceptedAnswer":{"@type":"Answer","text":"Antalet pass bestämmer vi efter hur din vecka ser ut. Utöver träningen loggar du mat, vikt och steg i appen och gör en check-in i veckan. Det gör du i mobilen, några minuter i taget."}},{"@type":"Question","name":"Fungerar vilket gym som helst?","acceptedAnswer":{"@type":"Answer","text":"Ja. Programmet byggs efter utrustningen där du tränar."}},{"@type":"Question","name":"Vad händer om jag inte får resultat?","acceptedAnswer":{"@type":"Answer","text":"Först letar vi upp orsaken i din logg och justerar. Dessutom finns en processgaranti: gör du din del men inte går framåt i dina nyckellyft, fortsätter jag att coacha dig en period utan extra kostnad. Villkoren går vi igenom på samtalet."}},{"@type":"Question","name":"Hur sker coachningen?","acceptedAnswer":{"@type":"Answer","text":"Helt online. Du tränar på ditt eget gym och vi har löpande kontakt och uppföljning."}},{"@type":"Question","name":"Vad kostar det?","acceptedAnswer":{"@type":"Answer","text":"Det går vi igenom på samtalet, när jag vet vad du behöver. Samtalet i sig är kostnadsfritt."}}]}]}</script>
 </head>
 <body>
@@ -139,20 +139,35 @@
   <section class="section" id="boka">
     <div class="wrap">
       <h2><span data-k="booking.title">Boka ditt</span> <span class="accent" data-k="booking.title_accent">samtal.</span></h2>
-      <p class="intro" data-k="booking.text">Välj en tid som passar. Samtalet tar 30 minuter på video, kostar ingenting och förpliktigar inte till något.</p>
-      <div class="calendly" id="calendly"><p class="cal-wait" id="calWait" role="status">Hämtar lediga tider…</p></div>
-      <div class="cal-phone">
-        <a class="btn" id="calendlyBtn" href="https://calendly.com/kalibercoaching/30min" target="_blank" rel="noopener">Välj en tid</a>
-        <p class="cta-note">Kostnadsfritt · öppnas i Calendly</p>
+      <p class="intro" data-k="booking.text">Svara på några korta frågor och välj sedan en tid. Samtalet tar 30 minuter på video, kostar ingenting och förpliktigar inte till något.</p>
+      <form class="lead" id="leadForm" action="https://script.google.com/macros/s/AKfycbyZ99F1IWziaurlwV5O8Ujvd_AlFhDYjC_FUeup6lTwR65yD8VWRHk-B8L9tjAHwPjNNw/exec" method="post" novalidate="">
+        <label for="lead_namn"><span>Namn</span><input id="lead_namn" name="namn" autocomplete="name" maxlength="80" required=""></label>
+        <label for="lead_epost"><span>E-post</span><input id="lead_epost" name="epost" type="email" inputmode="email" autocomplete="email" maxlength="120" required=""></label>
+        <label class="wide" for="lead_instagram"><span>Instagram <i>frivilligt</i></span><input id="lead_instagram" name="instagram" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="60" placeholder="@namn"></label>
+        <label class="wide" for="lead_still"><span data-k="booking.q_still">Vad står still just nu, och hur länge har det gjort det?</span><textarea id="lead_still" name="still" rows="3" maxlength="1500" required="" placeholder="T.ex. bänken har stått på 90 kg sedan i våras"></textarea></label>
+        <label class="wide" for="lead_testat"><span data-k="booking.q_tested">Vad har du testat hittills?</span><textarea id="lead_testat" name="testat" rows="3" maxlength="1500" required="" placeholder="T.ex. program, dieter eller en tidigare coach"></textarea></label>
+        <label class="wide" for="lead_mal"><span data-k="booking.q_goal">Vad är ditt stora mål, och när vill du vara där?</span><textarea id="lead_mal" name="mal" rows="3" maxlength="1500" required="" placeholder="T.ex. ner 10 kg till nästa sommar, och behålla styrkan"></textarea></label>
+        <fieldset class="wide"><legend data-k="booking.q_ready">Är du redo att investera i coachning om det passar?</legend>
+          <div class="choices"><label><input type="radio" name="redo" value="Ja" required=""><span>Ja</span></label><label><input type="radio" name="redo" value="Ja, men vill veta mer"><span>Ja, men jag vill veta mer</span></label><label><input type="radio" name="redo" value="Nej, inte just nu"><span>Nej, inte just nu</span></label></div>
+        </fieldset>
+        <label class="trap" aria-hidden="true">Webbplats<input name="webbplats" tabindex="-1" autocomplete="off"></label>
+        <div class="wide lead-send"><button class="btn" type="submit">Vidare till kalendern</button>
+          <p>Svaren används bara för att förbereda samtalet. Skador och hälsa tar vi när vi hörs, så det behöver du inte skriva här. <a href="integritet/">Så hanterar jag dina uppgifter</a></p></div>
+      </form>
+      <noscript><p class="intro">Formuläret behöver JavaScript. Du kan också <a href="https://calendly.com/kalibercoaching/30min">boka direkt i Calendly</a>.</p></noscript>
+      <div class="lead-time" id="leadTime" hidden="">
+        <div class="lead-head"><h3 id="timeTitle" tabindex="-1" data-k="booking.time_title">Tack! Välj en tid som passar.</h3><button type="button" class="linklike" id="leadEdit">Ändra svaren</button></div>
+        <p class="lead-status" id="leadStatus" role="status"></p>
+        <div class="calendly" id="calendly"><p class="cal-wait" id="calWait" role="status">Hämtar lediga tider…</p></div>
+        <div class="cal-phone">
+          <a class="btn" id="calendlyBtn" href="https://calendly.com/kalibercoaching/30min" target="_blank" rel="noopener">Välj en tid</a>
+          <p class="cta-note">Kostnadsfritt · öppnas i Calendly</p>
+        </div>
+        <div class="booking-buttons"><a class="btn btn-ghost btn-small" id="calendlyFallback" href="https://calendly.com/kalibercoaching/30min" target="_blank" rel="noopener">Öppna kalendern i en ny flik</a></div>
       </div>
-      <div class="after-booking" id="afterBooking" hidden="" aria-live="polite">
-        <h3 data-k="booking.form_title">Tiden är bokad. En sak till.</h3>
-        <p data-k="booking.form_text">Svara på några korta frågor, så kan jag läsa på om din träning innan vi hörs.</p>
-        <div id="tallyFrame"></div>
-      </div>
-      <div class="booking-buttons">
-        <a class="btn btn-ghost btn-small" id="calendlyFallback" href="https://calendly.com/kalibercoaching/30min" target="_blank" rel="noopener">Öppna kalendern i en ny flik</a>
-        <a class="btn btn-ghost btn-small" id="tallyLink" href="https://tally.so/r/e5BvVq" target="_blank" rel="noopener">Redan bokat? Svara på frågorna inför samtalet</a>
+      <div class="after-booking" id="afterBooking" hidden="">
+        <h3 id="doneTitle" tabindex="-1" data-k="booking.done_title">Tiden är bokad.</h3>
+        <p data-k="booking.done_text">Jag läser dina svar innan vi hörs, så att samtalet kan handla om dig från första minuten. Bekräftelsen kommer på mejl.</p>
       </div>
       <p class="booking-links"><a id="laterLink" href="https://www.instagram.com/jonatankaliber/" target="_blank" rel="noopener">Inte redo än? Skriv FASTNAT till mig på Instagram så får du guiden gratis.</a></p>
     </div>
@@ -190,6 +205,6 @@
   <span class="lb-count"></span>
 </div>
 
-<script src="js/render.js" defer=""></script>
-<script src="js/main.js" defer=""></script>
+<script src="js/render.js?v=38" defer=""></script>
+<script src="js/main.js?v=38" defer=""></script>
 </body></html>

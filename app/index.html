@@ -82,6 +82,7 @@
     var p = new URLSearchParams();
     if (sida) p.set('sida', sida); else if (k) p.set('k', k);
     if (nyckel) p.set('nyckel', nyckel);
+    if (sida === 'ansok' && q.get('lead')) p.set('lead', q.get('lead')); // svaren från hemsidan fylls i
     if (hem) p.set('app', '1');
     var f = document.createElement('iframe');
     f.src = APP + '?' + p.toString();

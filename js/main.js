@@ -52,20 +52,71 @@ function lightbox() {
   });
 }
 
-// The booking calendar is Calendly's own page in a frame. It loads only when the section is near the screen.
-// On phones there is a button to Calendly instead: the frame is slow there and hard to use.
+// Booking in two steps: a few questions first, then Calendly's own calendar with name and email filled in.
+// The answers go to the coach app (Google Apps Script). If they cannot be saved the visitor can still book.
+// On phones there is a button to Calendly instead of the frame, which is slow there and hard to use.
 function booking() {
-  const box = $('#calendly'), frame = (src, title) => Object.assign(document.createElement('iframe'), { src, title });
-  const wait = $('#calWait'), wide = matchMedia('(min-width: 761px)');
-  new IntersectionObserver((entries, io) => {
-    if (!entries[0].isIntersecting || !wide.matches) return; // hidden on phones, so it starts if the window gets wider
-    io.disconnect();
-    const url = $('#calendlyFallback').href;
-    const f = frame(url + (url.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&background_color=17171a&text_color=ffffff&primary_color=d11e3c', 'Boka ett videosamtal');
+  const form = $('#leadForm'), time = $('#leadTime'), box = $('#calendly'), wait = $('#calWait'), status = $('#leadStatus'), wide = matchMedia('(min-width: 761px)');
+  const base = $('#calendlyFallback').href, KEY = 'kaliberLead';
+  let lead = null, saved = null; // saved: a promise with the personal code, or '' if the answers did not reach the app
+  const keep = () => { try { sessionStorage.setItem(KEY, JSON.stringify(lead)); } catch (e) {} };
+  const post = data => {
+    const stop = new AbortController(), t = setTimeout(() => stop.abort(), 25000);
+    // text/plain on purpose: Apps Script cannot answer the extra question browsers ask before sending JSON
+    return fetch(form.action, { method: 'POST', body: JSON.stringify(data), headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal }).then(r => r.json()).finally(() => clearTimeout(t));
+  };
+  const link = extra => { const u = new URL(base); if (lead.namn) u.searchParams.set('name', lead.namn); if (lead.epost) u.searchParams.set('email', lead.epost); Object.entries(extra || {}).forEach(([k, v]) => u.searchParams.set(k, v)); return u.href; };
+
+  const calendar = () => {
+    $('#calendlyBtn').href = $('#calendlyFallback').href = link();
+    if (!wide.matches || time.hidden) return; // hidden on phones, so it starts if the window gets wider
+    const src = link({ embed_type: 'Inline', embed_domain: location.hostname, background_color: '17171a', text_color: 'ffffff', primary_color: 'd11e3c' }), old = $('iframe', box);
+    if (old && old.src === src) return;
+    if (old) old.remove();
+    box.append(Object.assign(document.createElement('iframe'), { src, title: 'Boka ett videosamtal' }));
     setTimeout(() => { wait.textContent = 'Kalendern laddar långsamt. Du kan öppna den i en ny flik med knappen nedanför.'; }, 10000);
-    box.append(f);
-  }, { rootMargin: '1500px' }).observe(box);
-  // when the time is booked the questions for the call appear
+  };
+  wide.addEventListener('change', () => lead && calendar());
+
+  const save = () => {
+    status.textContent = 'Sparar dina svar…';
+    saved = post(Object.assign({ typ: 'lead' }, lead)).then(r => {
+      if (r.falt) { show(false); mark(r.falt, r.fel); return ''; }
+      if (!r.ok) throw new Error(r.fel);
+      lead.kod = r.kod; keep(); status.textContent = 'Dina svar är sparade.'; return r.kod;
+    }).catch(() => {
+      status.replaceChildren('Dina svar kunde inte sparas just nu. Du kan boka ändå, så tar vi frågorna i samtalet. ', Object.assign(document.createElement('button'), { type: 'button', className: 'linklike', textContent: 'Försök igen', onclick: save }));
+      return '';
+    });
+  };
+  const show = step2 => { form.hidden = step2; time.hidden = !step2; if (step2) calendar(); };
+  const mark = (name, text) => {
+    const f = form.elements[name], n = f.length ? f[0] : f, holder = n.closest('fieldset') || n.closest('label'), id = 'fel_' + name;
+    (f.length ? [...f] : [f]).forEach(x => { x.setAttribute('aria-invalid', 'true'); x.setAttribute('aria-describedby', id); });
+    let p = $('.lead-error', holder); if (!p) { p = Object.assign(document.createElement('span'), { className: 'lead-error', id }); holder.append(p); }
+    p.textContent = text; return n;
+  };
+  const clear = name => { const f = form.elements[name], l = f.length ? [...f] : [f], e = $('.lead-error', l[0].closest('fieldset') || l[0].closest('label')); l.forEach(x => { x.removeAttribute('aria-invalid'); x.removeAttribute('aria-describedby'); }); if (e) e.remove(); };
+  const need = { namn: 'Skriv ditt namn.', epost: 'Skriv en giltig e-postadress.', still: 'Skriv vad som står still.', testat: 'Skriv vad du har testat.', mal: 'Skriv ditt stora mål.', redo: 'Välj ett av svaren.' };
+  form.addEventListener('input', e => { if (need[e.target.name]) clear(e.target.name); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = {}; new FormData(form).forEach((v, k) => { d[k] = v.trim(); });
+    const bad = Object.keys(need).filter(k => { clear(k); return !d[k] || (k === 'namn' && d[k].length < 2) || (k === 'epost' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d[k])); }).map(k => mark(k, need[k]));
+    if (bad.length) { bad[0].focus(); return; }
+    const same = lead && lead.kod && Object.keys(d).every(k => d[k] === lead[k]);
+    if (!same) { lead = d; keep(); save(); }
+    show(true); $('#timeTitle').focus({ preventScroll: true }); $('#boka').scrollIntoView();
+  });
+  $('#leadEdit').addEventListener('click', () => { show(false); $('#lead_namn').focus(); });
+
+  // after a reload the answers are still there, but only in this tab
+  try { lead = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+  if (lead) {
+    Object.entries(lead).forEach(([k, v]) => { const f = form.elements[k]; if (f) f.value = v; }); saved = Promise.resolve(lead.kod || '');
+    if (lead.kod) { form.hidden = true; time.hidden = false; new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); calendar(); } }, { rootMargin: '1500px' }).observe(time); $('#calendlyBtn').href = $('#calendlyFallback').href = link(); }
+  }
+
   addEventListener('message', e => {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
     if (/^calendly\./.test(e.data.event)) wait.remove(); // the frame counts as loaded long before the calendar shows, its first message does not
@@ -73,11 +124,9 @@ function booking() {
       const h = parseInt(e.data.payload && e.data.payload.height, 10), f = $('iframe', box);
       if (h && f) f.style.height = Math.min(Math.max(h, 700), 1600) + 'px';
     }
-    if (e.data.event !== 'calendly.event_scheduled') return;
-    const form = $('#afterBooking'), url = $('#tallyLink').getAttribute('href');
-    if (!form.hidden || !/^https:\/\/tally\.so\//.test(url)) return;
-    $('#tallyFrame').replaceChildren(frame(url.replace('/r/', '/embed/') + '?hideTitle=1&transparentBackground=1', 'Frågor inför samtalet'));
-    form.hidden = false; $('#tallyLink').hidden = true;
+    if (e.data.event !== 'calendly.event_scheduled' || !$('#afterBooking').hidden) return;
+    $('#afterBooking').hidden = false; $('.lead-head').hidden = true; status.textContent = ''; $('#doneTitle').focus({ preventScroll: true });
+    if (saved) saved.then(kod => kod && post({ typ: 'bokad', kod })).catch(() => {});
   });
 }
 
