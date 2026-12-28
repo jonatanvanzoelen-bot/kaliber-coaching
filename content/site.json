@@ -12,7 +12,7 @@
     "kicker": "Onlinecoachning för män",
     "title": "Höj din",
     "title_accent": "kaliber.",
-    "text": "För dig som har tränat i flera år men står still. Långsiktig coachning med program, kost och videouppföljning varje vecka.",
+    "text": "För dig som har tränat i flera år men står still. Vi sätter ett stort mål, delar upp det i delmål och följer upp varje vecka att du är på väg dit.",
     "cta": "Boka ett kostnadsfritt samtal",
     "cta_secondary": "Se resultaten",
     "image": "/assets/img/jonatan-sikte.webp",
@@ -82,8 +82,12 @@
   "offer": {
     "title": "Det här",
     "title_accent": "ingår.",
-    "intro": "Vi hittar vad som håller dig kvar och bygger träningen och kosten runt det. Sedan jobbar vi långsiktigt, en fas i taget. Allt samlas i en app på din telefon.",
+    "intro": "Vi hittar vad som håller dig kvar och lägger en långsiktig tidsplan mot ett stort mål. Träningen och kosten byggs efter den. Allt samlas i en app på din telefon.",
     "items": [
+      {
+        "name": "Tidsplan med delmål",
+        "text": "Ett stort mål, en tidsram och tydliga delmål på vägen dit."
+      },
       {
         "name": "Program efter din fas",
         "text": "Byggt efter din nivå, din vecka och utrustningen på ditt gym."
@@ -94,7 +98,7 @@
       },
       {
         "name": "Check-in och videosvar varje vecka",
-        "text": "Jag går igenom din vecka och svarar dig personligt på video."
+        "text": "Jag går igenom din vecka och svarar på video: ligger du i fas med planen, och behöver vi justera något?"
       },
       {
         "name": "Teknikgranskning på video",
@@ -105,8 +109,8 @@
         "text": "Du behöver inte vänta till nästa check-in med en fråga."
       },
       {
-        "name": "Genomgång efter varje fas",
-        "text": "Vi ser vad som har hänt och planerar nästa."
+        "name": "Genomgång vid varje delmål",
+        "text": "Vi utvärderar vad som har hänt och planerar vägen till nästa."
       }
     ],
     "guarantee": "Processgaranti: gör du din del men inte går framåt i dina nyckellyft, fortsätter jag att coacha dig en period utan extra kostnad. Villkoren går vi igenom på samtalet.",
@@ -140,8 +144,12 @@
         "text": "Jag pekar ut vad som bromsar dig och hur vi löser det. Passar vi ihop pratar vi om coachning. Annars har du fått med dig en plan ändå."
       },
       {
-        "name": "Vi kör",
-        "text": "Träningsupplägg och kost byggda efter ditt liv, med löpande uppföljning och justeringar längs vägen."
+        "name": "Vi lägger tidsplanen",
+        "text": "Ett stort mål, en långsiktig tidsram och delmål på vägen dit. Träning och kost byggs efter planen och efter ditt liv."
+      },
+      {
+        "name": "Vi följer upp varje vecka",
+        "text": "Ligger du i fas med planen? Då kör vi vidare. Om inte bestämmer vi vad som ska justeras, och varför."
       }
     ]
   },
@@ -172,7 +180,7 @@
       },
       {
         "q": "Vad ingår i coachningen?",
-        "a": "Träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång efter varje fas. Allt ligger i en app på din telefon."
+        "a": "En långsiktig tidsplan med delmål, träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid varje delmål. Allt ligger i en app på din telefon."
       },
       {
         "q": "Hur mycket tid tar det?",
