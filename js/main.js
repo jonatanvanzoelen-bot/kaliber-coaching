@@ -53,18 +53,22 @@ function lightbox() {
 }
 
 // The booking calendar is Calendly's own page in a frame. It loads only when the section is near the screen.
+// On phones there is a button to Calendly instead: the frame is slow there and hard to use.
 function booking() {
   const box = $('#calendly'), frame = (src, title) => Object.assign(document.createElement('iframe'), { src, title });
+  const wait = $('#calWait'), wide = matchMedia('(min-width: 761px)');
   new IntersectionObserver((entries, io) => {
-    if (!entries[0].isIntersecting) return;
+    if (!entries[0].isIntersecting || !wide.matches) return; // hidden on phones, so it starts if the window gets wider
     io.disconnect();
     const url = $('#calendlyFallback').href;
     const f = frame(url + (url.includes('?') ? '&' : '?') + 'embed_type=Inline&embed_domain=' + location.hostname + '&background_color=17171a&text_color=ffffff&primary_color=d11e3c', 'Boka ett videosamtal');
+    setTimeout(() => { wait.textContent = 'Kalendern laddar långsamt. Du kan öppna den i en ny flik med knappen nedanför.'; }, 10000);
     box.append(f);
   }, { rootMargin: '1500px' }).observe(box);
   // when the time is booked the questions for the call appear
   addEventListener('message', e => {
     if (e.origin !== 'https://calendly.com' || !e.data) return;
+    if (/^calendly\./.test(e.data.event)) wait.remove(); // the frame counts as loaded long before the calendar shows, its first message does not
     if (e.data.event === 'calendly.page_height') { // the calendar tells how tall it is, so that it never scrolls inside the page
       const h = parseInt(e.data.payload && e.data.payload.height, 10), f = $('iframe', box);
       if (h && f) f.style.height = Math.min(Math.max(h, 700), 1600) + 'px';

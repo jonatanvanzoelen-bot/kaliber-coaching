@@ -28,7 +28,7 @@
     fill('#aboutText', c.about.paragraphs.map(t => el('p', {}, t)));
     fill('#methodSteps', c.method.steps.map(step));
     fill('#offerItems', c.offer.items.map(step));
-    fill('#offerShots', c.offer.images.map(i => el('img', { src: rel(i.image), alt: i.alt || '', loading: 'lazy', width: 600, height: 1080 })));
+    fill('#offerShots', c.offer.images.map(i => el('img', { src: rel(i.image), alt: i.alt || '', loading: 'lazy', width: 780, height: 1700 })));
     fill('#processSteps', c.process.steps.map(step));
     fill('#faqItems', c.faq.items.map(f => el('details', {}, [el('summary', {}, f.q), el('p', {}, f.a)])));
 
@@ -50,7 +50,7 @@
     const s = c.settings, set = (id, href, text) => { const a = $(id); a.setAttribute('href', href || '#'); if (text != null) a.textContent = text; };
     set('#igLink', s.instagram, 'Instagram ' + s.instagram_handle);
     set('#laterLink', s.instagram, c.booking.later); $('#laterLink').hidden = !c.booking.later;
-    set('#calendlyFallback', s.calendly);
+    set('#calendlyFallback', s.calendly); set('#calendlyBtn', s.calendly);
     set('#tallyLink', s.tally, c.booking.form_link); $('#tallyLink').hidden = !s.tally;
     const shop = !!(s.shop_enabled && s.shop_url);
     set('#shopLink', shop ? s.shop_url : '#', shop ? s.shop_label || 'Merch' : ''); $('#shopLink').hidden = !shop;

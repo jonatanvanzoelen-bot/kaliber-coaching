@@ -31,6 +31,7 @@ if (!old.includes(version)) fs.writeFileSync('sitemap.xml', `<?xml version="1.0"
 <!-- ${version} -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kalibercoaching.se/</loc><lastmod>${day}</lastmod></url>
+  <url><loc>https://kalibercoaching.se/artiklar/darfor-star-du-still/</loc></url>
   <url><loc>https://kalibercoaching.se/integritet/</loc></url>
 </urlset>
 `);

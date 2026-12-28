@@ -113,16 +113,12 @@
     "caption": "Så ser appen ut. Bilderna visar en exempelklient.",
     "images": [
       {
-        "image": "/assets/img/app-idag.webp",
-        "alt": "Appens startsida med veckans pass, check-in och veckans fokus"
+        "image": "/assets/img/app-traning.webp",
+        "alt": "Ett träningspass i appen med passtid, förra veckans vikter och ett nytt personbästa"
       },
       {
-        "image": "/assets/img/app-trana.webp",
-        "alt": "Ett träningspass i appen med vikter, reps och ett nytt personbästa"
-      },
-      {
-        "image": "/assets/img/app-progress.webp",
-        "alt": "Viktkurva och styrkeutveckling i appen"
+        "image": "/assets/img/app-utveckling.webp",
+        "alt": "Viktkurva vecka för vecka och styrkeutveckling i appen"
       }
     ]
   },
