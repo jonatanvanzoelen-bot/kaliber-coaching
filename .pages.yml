@@ -131,6 +131,14 @@ content:
           - { name: title, label: Rubrik (vit), type: string }
           - { name: title_accent, label: Rubrik (röd), type: string }
           - { name: intro, label: Inledning, type: text }
+      - name: quote
+        label: Kundcitat (under resultaten, döljs om citatet är tomt)
+        type: object
+        fields:
+          - { name: text, label: Citat (utan citattecken), type: text }
+          - { name: name, label: Namn, type: string }
+          - { name: role, label: Kort om personen, type: string }
+          - { name: image, label: Bild (stående), type: image }
       - name: process
         label: Så går det till
         type: object

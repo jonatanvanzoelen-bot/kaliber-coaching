@@ -47,6 +47,11 @@
     fill('#resultsStrip', rest);
     $('#moreResults').hidden = !rest.length;
 
+    const q = c.quote || {};
+    $('#quote').hidden = !q.text;
+    $('#quote').classList.toggle('no-photo', !q.image);
+    fill('#quotePhoto', q.image ? [el('img', { src: rel(q.image), alt: q.name || '', loading: 'lazy', width: 600, height: 750 })] : []);
+
     const s = c.settings, set = (id, href, text) => { const a = $(id); a.setAttribute('href', href || '#'); if (text != null) a.textContent = text; };
     set('#igLink', s.instagram, 'Instagram ' + s.instagram_handle);
     set('#laterLink', s.instagram, c.booking.later); $('#laterLink').hidden = !c.booking.later;
