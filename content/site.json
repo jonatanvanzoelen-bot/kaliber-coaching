@@ -1,8 +1,8 @@
 {
   "settings": {
     "calendly": "https://calendly.com/kalibercoaching/30min",
-    "instagram": "https://www.instagram.com/jonatanvanzoelen/",
-    "instagram_handle": "@jonatanvanzoelen",
+    "instagram": "https://www.instagram.com/jonatankaliber/",
+    "instagram_handle": "@jonatankaliber",
     "shop_enabled": false,
     "shop_label": "Merch",
     "shop_url": "",
@@ -12,7 +12,7 @@
     "kicker": "Onlinecoachning för män",
     "title": "Höj din",
     "title_accent": "kaliber.",
-    "text": "För dig som har tränat i flera år men står still. 12 veckor med program, kost och videouppföljning varje vecka.",
+    "text": "För dig som har tränat i flera år men står still. Långsiktig coachning med program, kost och videouppföljning varje vecka.",
     "cta": "Boka ett kostnadsfritt samtal",
     "cta_secondary": "Se resultaten",
     "image": "/assets/img/jonatan-sikte.webp",
@@ -22,8 +22,8 @@
         "label": "klienter coachade"
       },
       {
-        "value": "12",
-        "label": "veckors upplägg"
+        "value": "1:1",
+        "label": "personlig coachning"
       },
       {
         "value": "Video",
@@ -80,9 +80,9 @@
     "outro": "Ovanpå det lägger vi en kosthållning som matchar målet, i tydliga faser: bygga när du ska bygga, skala av när du ska skala av."
   },
   "offer": {
-    "title": "Kaliber",
-    "title_accent": "12 veckor.",
-    "intro": "Vi hittar vad som håller dig kvar och bygger träningen och kosten runt det. Allt samlas i en app på din telefon.",
+    "title": "Det här",
+    "title_accent": "ingår.",
+    "intro": "Vi hittar vad som håller dig kvar och bygger träningen och kosten runt det. Sedan jobbar vi långsiktigt, en fas i taget. Allt samlas i en app på din telefon.",
     "items": [
       {
         "name": "Program efter din fas",
@@ -105,8 +105,8 @@
         "text": "Du behöver inte vänta till nästa check-in med en fråga."
       },
       {
-        "name": "Genomgång vid vecka 12",
-        "text": "Vi ser vad som har hänt och planerar nästa period."
+        "name": "Genomgång efter varje fas",
+        "text": "Vi ser vad som har hänt och planerar nästa."
       }
     ],
     "guarantee": "Processgaranti: gör du din del men inte går framåt i dina nyckellyft, fortsätter jag att coacha dig en period utan extra kostnad. Villkoren går vi igenom på samtalet.",
@@ -172,7 +172,7 @@
       },
       {
         "q": "Vad ingår i coachningen?",
-        "a": "Träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång vid vecka 12. Allt ligger i en app på din telefon."
+        "a": "Träningsprogram som läggs om när du är redo för nästa fas, kost och makron, check-in varje vecka med personligt videosvar, teknikgranskning på video, chatt på vardagar och en genomgång efter varje fas. Allt ligger i en app på din telefon."
       },
       {
         "q": "Hur mycket tid tar det?",

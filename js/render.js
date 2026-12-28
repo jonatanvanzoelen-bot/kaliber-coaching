@@ -61,7 +61,7 @@
     $('#ld').textContent = JSON.stringify({ '@context': 'https://schema.org', '@graph': [
       { '@type': 'ProfessionalService', '@id': SITE + '#kaliber', name: 'Kaliber Coaching', url: SITE, image: SITE + 'assets/brand/og.jpg', logo: SITE + 'app/icon-512.png', description: $('meta[name=description]').getAttribute('content'), areaServed: 'SE', availableLanguage: 'sv', founder: { '@id': SITE + '#jonatan' }, sameAs: [s.instagram] },
       { '@type': 'Person', '@id': SITE + '#jonatan', name: 'Jonatan van Zoelen', jobTitle: 'Onlinecoach', worksFor: { '@id': SITE + '#kaliber' } },
-      { '@type': 'Service', name: 'Kaliber 12 veckor', serviceType: 'Onlinecoachning i träning och kost', provider: { '@id': SITE + '#kaliber' }, areaServed: 'SE', description: c.offer.intro },
+      { '@type': 'Service', name: 'Kaliber Coaching online', serviceType: 'Onlinecoachning i träning och kost', provider: { '@id': SITE + '#kaliber' }, areaServed: 'SE', description: c.offer.intro },
       { '@type': 'FAQPage', mainEntity: c.faq.items.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
     ] }).replace(/</g, '\\u003c');
   }
