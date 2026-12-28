@@ -112,8 +112,8 @@ p { margin: 0 0 18px; }
 .more-results { margin-top: 44px; }
 .quote { display: grid; grid-template-columns: minmax(0, 300px) 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; margin: clamp(56px, 7vw, 88px) 0 0; }
 .quote-photo { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--card); }
-.quote-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.08); }
-.quote blockquote { margin: 0; max-width: 34em; font-weight: 600; font-size: clamp(19px, 2.1vw, 26px); line-height: 1.5; text-wrap: pretty; }
+.quote-photo img { width: 100%; height: 100%; object-fit: cover; }
+.quote blockquote { margin: 0; max-width: 34em; font-weight: 600; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; text-wrap: pretty; white-space: pre-line; }
 .quote blockquote::before, .quote blockquote::after { content: '”'; }
 .quote figcaption { margin-top: 22px; padding-left: 16px; border-left: 3px solid var(--crimson); }
 .quote figcaption b { display: block; }
